@@ -48,6 +48,16 @@
 \renewcommand{\figureautorefname}{Fig.}
 \renewcommand{\tableautorefname}{Table}
 
+% 図表は1つで1ページ（研究室の決まり．配置指定は [p]）
+%   図表どうしの間隔をページより大きくし，2つ目が同じページに入らないようにする
+%   小さい図表も1つでページを作れるように，ページに占める割合の下限を下げる
+%   論文集では irlcollection.sty（normalizefloats）が元の値に戻す
+\newskip\IRL@fpsep@orig
+\IRL@fpsep@orig=\@fpsep
+\let\IRL@floatpagefraction@orig\floatpagefraction
+\setlength{\@fpsep}{1000pt}
+\renewcommand{\floatpagefraction}{0.01}
+
 % ソースコードの書式
 \definecolor{myComment}{rgb}{0.0, 0.6, 0.0}
 \definecolor{myKeyWord}{cmyk}{1.0, 0.0, 0.0, 0.3}

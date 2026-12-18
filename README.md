@@ -75,7 +75,7 @@ latexmk -C    # PDF も含めて生成物を消す
 ## 書き方の規則
 
 論文集は，`main.tex` を使わずに上の各ファイルを直接読み込み，全員の論文を一つの文書として組む．
-次の規則は，そのための規則と，研究室の表記の決まりである．
+次の規則は，そのための規則と，研究室の決まりである．
 
 1. `main.tex` と `irlthesis.sty` は編集しない．書き足しても論文集には反映されない．
 2. 章を増やすときは，`chapters/` にファイルを作り，`chapters.tex` に `\input{chapters/ファイル名}` を足す．`\include` は使わない．
@@ -86,8 +86,8 @@ latexmk -C    # PDF も含めて生成物を消す
 7. 本文のファイルに，ページや文書全体の設定を変える命令を書かない．`\documentclass`，`\usepackage`，`\pagestyle`，`\pagenumbering`，`\setcounter{page}`，`\frontmatter`，`\mainmatter`，`\appendix`，`\tableofcontents`，`\printbibliography` などである．
 8. ラベルには種類を表す接頭辞を付ける．章 `chap:`，節 `sec:`，図 `fig:`，表 `tab:`，式 `eq:`，ソースコード `lst:`．同じ論文の中では重ねない．他の学生と同じ名前でもよい（論文集では論文ごとに区別される）．
 9. キャプションに `\ref` や `\cite` を書くときは，`\caption[図目次用の短い文]{本文用の文}` とし，図目次用の文には書かない．
-10. 論文集では，図の配置指定を `[t]`，表を `[b]` にそろえる．個人版でも同じ指定にしておくと，論文集との違いが出ない．
-11. 句読点は「，」と「．」を使う．「、」と「。」は使わない（研究室の表記の決まり）．日本語入力の設定で句読点の種類を「，．」にすると，そのまま打てる．
+10. 図や表は，1つで1ページにする（研究室の決まり）．配置指定は `[p]` にする．`irlthesis.sty` が，図表だけのページに1つずつ置く．論文集では，取り込むときに図を `[t]`，表を `[b]` に自動で変える．
+11. 句読点は「，」と「．」を使う．「、」と「。」は使わない（研究室の決まり）．日本語入力の設定で句読点の種類を「，．」にすると，そのまま打てる．
 
 ## 書き方の例
 
@@ -96,7 +96,7 @@ latexmk -C    # PDF も含めて生成物を消す
 ### 図
 
 ```latex
-\begin{figure}[t]
+\begin{figure}[p]
   \centering
   \includegraphics[width=0.8\linewidth]{fig/overview.pdf}
   \caption{システムの概要}
@@ -109,7 +109,7 @@ latexmk -C    # PDF も含めて生成物を消す
 ### 図の横並び
 
 ```latex
-\begin{figure}[t]
+\begin{figure}[p]
   \centering
   \begin{subfigure}{0.45\linewidth}
     \centering
@@ -131,7 +131,7 @@ latexmk -C    # PDF も含めて生成物を消す
 ### 表
 
 ```latex
-\begin{table}[b]
+\begin{table}[p]
   \centering
   \caption{実験条件}
   \label{tab:condition}
